@@ -1,15 +1,13 @@
-# General remarks on the exercise
-
-## Objective
+# Objective
 
 * Students will be exposed to basic analysis techniques typical of those used at hadron colliders.
 * Students will measure the top quark mass utilizing the b-jet energy spectrum i.e. a simple method based on two-body kinematics. 
 
-## Prerequisites
+# Prerequisites
 
 The course design is intended for starting graduate students with little or no prior experience in high energy physics analysis techniques. Some basic particle physics and detector physics will also be assumed, but gladly explained. 
 
-## Miscellaneous Notes
+# Miscellaneous Notes
 
 The exercise is divided into a number of steps, which should be completed in the given order. Generally, after each set of steps, the participants will be asked a few short questions. The color scheme of the Exercise is as follows:
 
@@ -40,7 +38,7 @@ Quizzes and important messages will be _italic_.
 Checkpoints meant as hints or solutions which can help you passing to the next exercise will be in **bold**.
 
 
-## Course structure outline
+# Course structure outline
 
 The long exercise will be separated into two parts:
 
