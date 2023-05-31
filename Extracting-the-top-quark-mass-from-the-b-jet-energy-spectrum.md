@@ -76,7 +76,7 @@ The slope should be 1.
 
 You can also compute the pull distribution
 
-$E_{b,peak}^{calibrated}-E_{b,peak}^{predicted}/\DeltaE_{b,peak}^{calibrated}$
+$E_{b,peak}^{calibrated}-E_{b,peak}^{predicted}/\Delta E_{b,peak}^{calibrated}$
 
 for each predicted energy peak position i.e. each generated top-quark mass.
 
@@ -113,7 +113,12 @@ For each source of systematic uncertainty, uncertainties in the b-jet energy hav
 
 Try to evaluate as much systematic uncertainties as possible, focusing as a priority on the most relevant ones. Several simulation samples are available to help you: 
 
-TABLE
+Simulation samples:
+| Uncertainty source | Sample | $\sigma$ [pb] | 
+| ----------- | ----------- | ----------- | 
+| $Q^2$ scale (parton shower) | `/TT_TuneCUETP8M2T4{down,up}_13TeV-powheg-pythia8/RunIISummer16MiniAODv2-PUMoriond17_80X_mcRun2_asymptotic_2016_TrancheIV_v6-v1/MINIAODSIM` | 831.76  | 
+| ISR | ` /TT_TuneCUETP8M2T4_13TeV-powheg-isr{down,up}-pythia8/RunIISummer16MiniAODv2-PUMoriond17_80X_mcRun2_asymptotic_2016_TrancheIV_v6-v1/MINIAODSIM ` | 831.76  |
+| FSR | `  /TT_TuneCUETP8M2T4_13TeV-powheg-fsr{down,up}-pythia8/RunIISummer16MiniAODv2-PUMoriond17_80X_mcRun2_asymptotic_2016_TrancheIV_v6-v1/MINIAODSIM  ` | 831.76  |
 
 A skeleton is available in the `analyzeNplot` folder. Let's open
 ``
@@ -145,4 +150,4 @@ You may consider the possibility of completing this code adding the histograms w
 ```
 and the necessary lines to fill them.
 
-**Checkpoint: Your macro may look like analyzeNplot/answers/systBJetEnergyPeak.py. **
+**Checkpoint: Your macro may look like analyzeNplot/answers/systBJetEnergyPeak.py.**
