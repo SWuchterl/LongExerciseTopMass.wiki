@@ -51,3 +51,47 @@ The output is long and skipped for brevity. The meaning of the variables is list
 | `Jet_genpt`  | Jet p_T at gen level  |
 | `Jet_CombIVF`  |  CSV discriminator   |
 | `Jet_flavour`  |  Jet flavor at gen level   |
+
+A useful tool to have a quick glance at the contents of an ntuple is TTree::Scan, for example: 
+```
+t.Scan("nPV:nJet")
+```
+to get:
+```
+************************************
+*    Row   *       nPV *      nJet *
+************************************
+*        0 *        14 *         2 *
+*        1 *        17 *         4 *
+*        2 *        31 *         3 *
+*        3 *        20 *         2 *
+*        4 *        30 *         2 *
+*        5 *        30 *         2 *
+*        6 *        21 *         6 *
+*        7 *        17 *         3 *
+*        8 *        29 *         2 *
+*        9 *        22 *         2 *
+*       10 *        25 *         3 *
+...
+Type <CR> to continue or q to quit ==>
+```
+
+_Question: What are the proper categories to analyze top-pair events ? Which conditions (cuts) would you apply to study dileptonic eμ candidate events alone ? Which other process should be the main background ?_
+
+Let's start by plotting the transverse momentum of jets and b-tagged jets. 
+```
+t.Draw("Jet_pt")
+t.Draw("Jet_pt", "Jet_CombIVF>0.5426", "e1same")
+```
+
+Let's now turn to MC: it's interesting to take a look at the same quantities as above, as expected from simulation. For that purpose open a file with simulated top-pair events. 
+```
+mcinF=TFile.Open("/eos/user/c/cmsdas/2023/long-ex-top/TTJets.root")
+mct=mcinF.Get("data")
+mct.Draw("Jet_genpt")
+mct.Draw("Jet_genpt", "abs(Jet_flavour)==5", "e1same")
+```
+
+_Question: In the `familiarization` folder, write a macro which automatically performs the previous distributions._
+
+** Checkpoint: Your macro may look like familiarization/controlPlots.py. **
