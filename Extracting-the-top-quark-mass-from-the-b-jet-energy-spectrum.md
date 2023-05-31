@@ -23,6 +23,36 @@ Different sources of bias will affect the position of the energy peak. Therefore
 
 The nominal samples that have been used to check the data to simulation agreement have been generated for a top-quark mass of 172.5 GeV. Samples for the top-pair process are also available for top-quark masses of 169.5 GeV and 175.5 GeV. The other samples may be considered as invariable whatever the value of the top-quark mass. 
 
+For each mass point, you may consider the possibility of completing the
+```
+fitPeak.py
+```
+script to:
+
+1. generate pseudo-experiments from the 'bjetenls' distribution with Poissonian fluctuations
+2. fit each pseudo-experiments to get a distribution of peak positions
+3. take the mean of all the peak positions to complete the calibration curve 
+
+_Question: What is the main point of using pseudo-experiments ?_
+
+A class named `TRandom3()` is implemented in Root so that if you want to compute a `Poissonian` fluctuation for a given value `x`, you can simply do:
+```
+random3 = TRandom3()
+random3.SetSeed(1)
+fluctuation = random3.PoissonD(y*math.exp(x))/math.exp(x)
+```
+Here, `y` is the bin content, and `x` is the bin center for each bin of the `bjetenls` energy distribution.
+
+**Checkpoint: Your macro may look like fitNcalibrate/answers/fitPeak_pseudo.py.**
+
+When you have the values for the 3 different mass points, you can use the
+```
+peakplotter.py
+```
+macro to get the relation between the b-jet energy peak measured and the calibrated energy.
+
+Once you have a calibration curve to correct the b-jet energy peak, you may be tempted to convert the b-jet energy peak you got from data into a top-quark mass. **Do not until the end of the exercise!** The Top Mass Working Group has indeed a blinding policy... and you have many other things to do before 😉  
+
 
 ## Fit performance and uncertainty 
 
