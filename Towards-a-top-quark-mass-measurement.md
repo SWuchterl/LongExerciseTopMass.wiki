@@ -28,3 +28,26 @@ t=inF.Get("data")
 t.Print()
 
 The output is long and skipped for brevity. The meaning of the variables is listed in the table below: 
+
+| Variable  | Comments |
+| ------------- | ------------- |
+| `Run`  | Run number  |
+| `Evt`  | Event number  |
+| `LumiBlock`  | Lumi section  |
+| `nPV`  | Nmber if reconstructed vertices  |
+| `nPUtrue`  | Number of pileup vertices generated|
+| `PUWeights`  | Pileup weights: nominal/down/up |
+| `LepSelEffWeights`  | Lepton selection scale factors: nominal/down/up   |
+| `TrigWord`  |  Each bit is a trigger fired   |
+| `nLepton`  | Number of isolated leptons  |
+| `Lepton_pt`  | Isolated lepton pT  |
+| ...  | ...  |
+| `MET_pt`  | Missing transverse energu pT  |
+| ...  | ...  |
+| `nJet`  | Number of jets  |
+| `Jet_uncs`  | Jet energy resolution and scale uncertainties   |
+| `Jet_pt`  | Jet pT  |
+| ...  | ...  |
+| `Jet_genpt`  | Jet p_T at gen level  |
+| `Jet_CombIVF`  |  CSV discriminator   |
+| `Jet_flavour`  |  Jet flavor at gen level   |
